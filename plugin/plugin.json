@@ -4,5 +4,7 @@
   "version": "0.1.0",
   "description": "Compliant, content-free task status monitor bridge for the standalone Antigravity Task Radar desktop app.",
   "logo": "assets/logo.svg",
-  "author": "Antigravity Task Radar"
+  "author": "Yobitye",
+  "homepage": "https://github.com/Yobitye/antigravity-task-radar",
+  "license": "MIT"
 }

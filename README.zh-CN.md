@@ -128,6 +128,10 @@ antigravity-task-radar/
 └── scripts/                 # 插件安装脚本
 ```
 
+## 参与贡献
+
+欢迎提 Issue 和 Pull Request，开始前请先读 [CONTRIBUTING.md](CONTRIBUTING.md)；版本变化见 [CHANGELOG.md](CHANGELOG.md)；安全问题请按 [SECURITY.md](SECURITY.md) 私密报告。
+
 ## 声明
 
 Antigravity Task Radar 是独立的社区项目，与 Google 没有关联，也未获其背书。

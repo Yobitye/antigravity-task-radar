@@ -131,6 +131,10 @@ antigravity-task-radar/
 └── scripts/                 # Plugin install script
 ```
 
+## Contributing
+
+Issues and pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first; release notes are in [CHANGELOG.md](CHANGELOG.md). Report security problems privately as described in [SECURITY.md](SECURITY.md).
+
 ## Disclaimer
 
 Antigravity Task Radar is an independent community project. It is not affiliated with or endorsed by Google.

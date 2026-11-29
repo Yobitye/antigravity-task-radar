@@ -1,0 +1,39 @@
+name: Bug report / 问题反馈
+description: Something does not work as expected / 有地方不正常
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please do not paste AI replies, prompts or code from your conversations.
+        请不要贴出对话里的 AI 回复、Prompt 或代码。
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened / 发生了什么
+      description: What you did, what you expected, what happened instead. / 你做了什么、预期是什么、实际是什么。
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system / 操作系统
+      options:
+        - macOS
+        - Windows
+        - Linux
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions / 版本
+      description: Task Radar version, OS version, Antigravity version / Task Radar 版本、系统版本、Antigravity 版本
+      placeholder: "Task Radar 0.1.0, macOS 26.1, Antigravity 2.0.3"
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots or logs / 截图或日志
+      description: Optional. Remove any conversation content first. / 可选，请先去掉对话内容。

@@ -1,0 +1,18 @@
+name: Feature request / 功能建议
+description: An idea to make Task Radar better / 让 Task Radar 更好用的想法
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem / 遇到的问题
+      description: What is hard or annoying today? / 现在哪里不方便？
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea / 你的想法
+      description: How should it work? / 你希望它怎么工作？
+    validations:
+      required: true

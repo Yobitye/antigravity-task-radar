@@ -8,5 +8,23 @@
     "plugin:test": "node --test plugin/test/*.test.mjs",
     "desktop:dev": "npm --prefix desktop run tauri dev",
     "desktop:build": "npm --prefix desktop run tauri build"
-  }
+  },
+  "author": "Yobitye",
+  "license": "MIT",
+  "homepage": "https://github.com/Yobitye/antigravity-task-radar#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Yobitye/antigravity-task-radar.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Yobitye/antigravity-task-radar/issues"
+  },
+  "keywords": [
+    "antigravity",
+    "google-antigravity",
+    "ai-agents",
+    "task-monitor",
+    "tauri",
+    "desktop-app"
+  ]
 }

@@ -24,5 +24,13 @@
     "tailwindcss": "^4.0.0",
     "typescript": "^5.7.2",
     "vite": "^6.0.6"
+  },
+  "description": "Floating desktop monitor for Google Antigravity 2.0 agents",
+  "author": "Yobitye",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Yobitye/antigravity-task-radar.git",
+    "directory": "desktop"
   }
 }

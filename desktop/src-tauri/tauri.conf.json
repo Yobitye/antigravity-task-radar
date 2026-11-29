@@ -49,6 +49,13 @@
       "icons/128x128@2x.png",
       "icons/icon.icns",
       "icons/icon.ico"
-    ]
+    ],
+    "publisher": "Yobitye",
+    "copyright": "© 2026 Yobitye. MIT License.",
+    "category": "DeveloperTool",
+    "homepage": "https://github.com/Yobitye/antigravity-task-radar",
+    "license": "MIT",
+    "shortDescription": "Floating task monitor for Google Antigravity 2.0",
+    "longDescription": "A tiny floating window that shows what every Google Antigravity 2.0 agent is doing and alerts you the moment one needs your approval. Shows status only, never AI content."
   }
 }

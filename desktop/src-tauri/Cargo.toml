@@ -2,7 +2,10 @@
 name = "antigravity-task-radar"
 version = "0.1.0"
 description = "Compliant minimalist task monitor for Google Antigravity 2.0"
-authors = ["Antigravity Task Radar"]
+authors = ["Yobitye"]
+license = "MIT"
+repository = "https://github.com/Yobitye/antigravity-task-radar"
+homepage = "https://github.com/Yobitye/antigravity-task-radar"
 edition = "2021"
 
 [lib]

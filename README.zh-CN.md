@@ -132,6 +132,10 @@ antigravity-task-radar/
 
 欢迎提 Issue 和 Pull Request，开始前请先读 [CONTRIBUTING.md](CONTRIBUTING.md)；版本变化见 [CHANGELOG.md](CHANGELOG.md)；安全问题请按 [SECURITY.md](SECURITY.md) 私密报告。
 
+## 致谢
+
+本项目与 AI 结对编程伙伴共同完成：[Claude](https://github.com/claude)（Anthropic）和 [Gemini](https://github.com/apps/gemini-code-assist)（Google），在 Google Antigravity 中协作开发。
+
 ## 声明
 
 Antigravity Task Radar 是独立的社区项目，与 Google 没有关联，也未获其背书。

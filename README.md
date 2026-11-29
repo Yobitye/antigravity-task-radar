@@ -135,6 +135,10 @@ antigravity-task-radar/
 
 Issues and pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first; release notes are in [CHANGELOG.md](CHANGELOG.md). Report security problems privately as described in [SECURITY.md](SECURITY.md).
 
+## Acknowledgements
+
+Built together with AI pair programmers: [Claude](https://github.com/claude) (Anthropic) and [Gemini](https://github.com/apps/gemini-code-assist) (Google), working inside Google Antigravity.
+
 ## Disclaimer
 
 Antigravity Task Radar is an independent community project. It is not affiliated with or endorsed by Google.

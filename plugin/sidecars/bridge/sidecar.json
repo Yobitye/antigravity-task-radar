@@ -1,0 +1,10 @@
+{
+  "display_name": "Antigravity Task Radar Bridge",
+  "description": "Content-free local status bridge sidecar for Antigravity Task Radar desktop monitor.",
+  "command": "node",
+  "args": [
+    "../../bridge/server.mjs",
+    "--mode=sidecar"
+  ],
+  "restart_policy": "on-failure"
+}

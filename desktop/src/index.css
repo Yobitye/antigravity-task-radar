@@ -1,0 +1,532 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Design tokens — modelled on macOS semantic colours.
+   Light / dark follow the system appearance automatically.
+   ------------------------------------------------------------------ */
+:root {
+  color-scheme: light dark;
+
+  --tint: rgba(250, 250, 252, 0.58);
+  --tint-strong: rgba(250, 250, 252, 0.82);
+  --solid: #f5f5f7;
+  --label: rgba(0, 0, 0, 0.86);
+  --label-2: rgba(60, 60, 67, 0.72);
+  --label-3: rgba(60, 60, 67, 0.5);
+  --fill: rgba(0, 0, 0, 0.045);
+  --fill-hover: rgba(0, 0, 0, 0.065);
+  --fill-press: rgba(0, 0, 0, 0.09);
+  --separator: rgba(0, 0, 0, 0.08);
+  --rim: rgba(255, 255, 255, 0.7);
+  --rim-outer: rgba(0, 0, 0, 0.1);
+
+  --blue: #007aff;
+  --green: #28a745;
+  --red: #ff3b30;
+  --amber: #f59e0b; /* approval dot — fixed by spec */
+  --amber-ink: #b45309;
+  --amber-wash: rgba(245, 158, 11, 0.12);
+  --amber-wash-hover: rgba(245, 158, 11, 0.18);
+
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --spring: cubic-bezier(0.32, 0.72, 0, 1);
+  --bounce: cubic-bezier(0.34, 1.36, 0.64, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --tint: rgba(30, 30, 34, 0.5);
+    --tint-strong: rgba(36, 36, 40, 0.78);
+    --solid: #1e1e22;
+    --label: rgba(255, 255, 255, 0.92);
+    --label-2: rgba(235, 235, 245, 0.62);
+    --label-3: rgba(235, 235, 245, 0.4);
+    --fill: rgba(255, 255, 255, 0.055);
+    --fill-hover: rgba(255, 255, 255, 0.085);
+    --fill-press: rgba(255, 255, 255, 0.12);
+    --separator: rgba(255, 255, 255, 0.08);
+    --rim: rgba(255, 255, 255, 0.14);
+    --rim-outer: rgba(0, 0, 0, 0.5);
+
+    --blue: #0a84ff;
+    --green: #30d158;
+    --red: #ff453a;
+    --amber-ink: #fbbf24;
+    --amber-wash: rgba(245, 158, 11, 0.14);
+    --amber-wash-hover: rgba(245, 158, 11, 0.22);
+  }
+}
+
+@theme inline {
+  --color-label: var(--label);
+  --color-label-2: var(--label-2);
+  --color-label-3: var(--label-3);
+  --color-fill: var(--fill);
+  --color-fill-hover: var(--fill-hover);
+  --color-separator: var(--separator);
+  --color-sys-blue: var(--blue);
+  --color-sys-green: var(--green);
+  --color-sys-red: var(--red);
+  --color-sys-amber: var(--amber);
+  --color-amber-ink: var(--amber-ink);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: transparent;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC",
+      "Helvetica Neue", "Microsoft YaHei", system-ui, sans-serif;
+    font-size: 13px;
+    letter-spacing: -0.003em;
+    color: var(--label);
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: default;
+  }
+
+  input {
+    user-select: text;
+    -webkit-user-select: text;
+  }
+
+  button {
+    cursor: default;
+  }
+
+  :focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--blue) 45%, transparent);
+  }
+}
+
+/* ------------------------------------------------------------------
+   Window shell — sits on top of the native Liquid Glass / vibrancy
+   material. A thin tint keeps text legible over any wallpaper.
+   ------------------------------------------------------------------ */
+.shell {
+  position: relative;
+  height: 100%;
+  border-radius: 18px;
+  background: var(--tint);
+  box-shadow:
+    inset 0 0 0 0.5px var(--rim),
+    inset 0 1px 0 0 var(--rim);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Windows / Linux desktop builds have no native glass material: use a solid surface. */
+html.is-tauri:not(.is-mac) .shell {
+  background: var(--solid);
+}
+html.is-tauri.is-linux .shell {
+  border-radius: 0;
+}
+
+/* Browser preview / platforms without native material: emulate glass. */
+html:not(.is-tauri) body {
+  background:
+    radial-gradient(1200px 700px at 10% 0%, #ff9a62 0%, transparent 55%),
+    radial-gradient(900px 700px at 100% 20%, #3a7bd5 0%, transparent 60%),
+    radial-gradient(900px 600px at 40% 100%, #00b894 0%, transparent 60%),
+    #1d2b3a;
+}
+html:not(.is-tauri) #root {
+  display: grid;
+  place-items: center;
+}
+html:not(.is-tauri) .shell {
+  width: 360px;
+  height: 520px;
+  background: var(--tint-strong);
+  backdrop-filter: blur(40px) saturate(180%);
+  -webkit-backdrop-filter: blur(40px) saturate(180%);
+  box-shadow:
+    inset 0 0 0 0.5px var(--rim),
+    0 0 0 0.5px var(--rim-outer),
+    0 24px 60px -12px rgba(0, 0, 0, 0.45);
+}
+
+/* Sticky glass bars inside the shell */
+.glass-bar {
+  background: color-mix(in srgb, var(--tint-strong) 28%, transparent);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+}
+
+/* ------------------------------------------------------------------
+   Controls
+   ------------------------------------------------------------------ */
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  color: var(--label-2);
+  transition:
+    background-color 150ms var(--ease),
+    color 150ms var(--ease),
+    transform 90ms var(--ease);
+}
+.icon-btn:hover {
+  background: var(--fill-hover);
+  color: var(--label);
+}
+.icon-btn:active {
+  background: var(--fill-press);
+  transform: scale(0.92);
+}
+.icon-btn[aria-pressed="true"] {
+  color: var(--label);
+  background: var(--fill);
+}
+.icon-btn[data-accent="true"][aria-pressed="true"] {
+  color: var(--blue);
+  background: color-mix(in srgb, var(--blue) 16%, transparent);
+}
+
+.mini-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  color: var(--label-3);
+  transition:
+    background-color 150ms var(--ease),
+    color 150ms var(--ease),
+    opacity 180ms var(--ease),
+    transform 90ms var(--ease);
+}
+.mini-btn:hover {
+  background: var(--fill-hover);
+  color: var(--label);
+}
+.mini-btn:active {
+  transform: scale(0.9);
+}
+
+.push-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--label);
+  background: var(--fill);
+  box-shadow: inset 0 0 0 0.5px var(--separator);
+  transition:
+    background-color 150ms var(--ease),
+    transform 90ms var(--ease);
+}
+.push-btn:hover {
+  background: var(--fill-hover);
+}
+.push-btn:active {
+  transform: scale(0.97);
+  background: var(--fill-press);
+}
+
+.pill-amber {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 22px;
+  padding: 0 8px 0 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--amber-ink);
+  background: var(--amber-wash);
+  transition:
+    background-color 150ms var(--ease),
+    transform 90ms var(--ease);
+}
+.pill-amber:hover {
+  background: var(--amber-wash-hover);
+}
+.pill-amber:active {
+  transform: scale(0.95);
+}
+
+/* Reveal-on-hover actions (also reachable by keyboard) */
+.reveal {
+  opacity: 0;
+}
+.row-main:hover .reveal,
+.row-main:focus-within .reveal {
+  opacity: 1;
+}
+
+/* ------------------------------------------------------------------
+   Task rows
+   ------------------------------------------------------------------ */
+.row-main {
+  position: relative;
+  border-radius: 10px;
+  transition:
+    background-color 160ms var(--ease),
+    transform 120ms var(--ease);
+}
+.row-main:hover {
+  background: var(--fill);
+}
+.row-main:active:not(:has(button:active, input)) {
+  transform: scale(0.99);
+  background: var(--fill-hover);
+}
+.row-main[data-attention="true"] {
+  background: var(--amber-wash);
+}
+.row-main[data-attention="true"]:hover {
+  background: var(--amber-wash-hover);
+}
+
+.row-enter {
+  animation: row-in 420ms var(--spring) both;
+}
+@keyframes row-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+    filter: blur(2px);
+  }
+}
+
+/* Smooth height disclosure (grid 0fr → 1fr) */
+.disclosure {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 320ms var(--spring),
+    opacity 200ms var(--ease);
+}
+.disclosure[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.disclosure > div {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.chevron {
+  transition: transform 260ms var(--spring);
+}
+.chevron[data-open="true"] {
+  transform: rotate(90deg);
+}
+
+/* ------------------------------------------------------------------
+   Status glyphs
+   ------------------------------------------------------------------ */
+.spinner {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0deg, var(--blue) 300deg, transparent 360deg);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.approval-dot {
+  position: relative;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--amber);
+  box-shadow: 0 0 8px rgba(245, 158, 11, 0.6);
+}
+.approval-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--amber);
+  animation: halo 2s var(--ease) infinite;
+}
+@keyframes halo {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  70%,
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+/* App mark with a radar sweep while tasks are running */
+.app-mark {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  overflow: hidden;
+  background: linear-gradient(160deg, #3b3f4a, #16181d);
+  box-shadow:
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.18),
+    0 1px 2px rgba(0, 0, 0, 0.25);
+}
+.app-mark::before {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  background: conic-gradient(from 0deg, transparent 0deg, rgba(10, 132, 255, 0.55) 60deg, transparent 90deg);
+  opacity: 0;
+  transition: opacity 400ms var(--ease);
+}
+.app-mark[data-live="true"]::before {
+  opacity: 1;
+  animation: spin 3.2s linear infinite;
+}
+.app-mark[data-attention="true"]::before {
+  background: conic-gradient(from 0deg, transparent 0deg, rgba(245, 158, 11, 0.6) 60deg, transparent 90deg);
+}
+
+/* Big radar for the empty / offline state */
+.radar-hero {
+  position: relative;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, transparent 31%, var(--separator) 32%, transparent 33%),
+    radial-gradient(circle, transparent 64%, var(--separator) 65%, transparent 66%),
+    var(--fill);
+  box-shadow: inset 0 0 0 0.5px var(--separator);
+  overflow: hidden;
+}
+.radar-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: conic-gradient(from 0deg, transparent 0deg, color-mix(in srgb, var(--blue) 40%, transparent) 70deg, transparent 100deg);
+  animation: spin 3.6s linear infinite;
+}
+.radar-hero::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: var(--blue);
+  box-shadow: 0 0 10px var(--blue);
+}
+
+/* Number roll when a count changes */
+.num-roll {
+  display: inline-block;
+  animation: num-in 360ms var(--spring) both;
+}
+@keyframes num-in {
+  from {
+    opacity: 0;
+    transform: translateY(-60%);
+  }
+}
+
+/* Banner / toast */
+.banner {
+  animation: banner-in 480ms var(--bounce) both;
+}
+@keyframes banner-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.97);
+  }
+}
+
+.toast {
+  background: var(--tint-strong);
+  backdrop-filter: blur(30px) saturate(180%);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  box-shadow:
+    inset 0 0 0 0.5px var(--rim),
+    0 0 0 0.5px var(--rim-outer),
+    0 10px 30px -8px rgba(0, 0, 0, 0.35);
+  animation: toast-in 420ms var(--bounce) both;
+}
+.toast[data-leaving="true"] {
+  animation: toast-out 200ms var(--ease) both;
+}
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.94);
+  }
+}
+@keyframes toast-out {
+  to {
+    opacity: 0;
+    transform: translateY(6px) scale(0.97);
+  }
+}
+
+.note-input {
+  width: 100%;
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 7px;
+  font-size: 13px;
+  color: var(--label);
+  background: var(--tint-strong);
+  box-shadow:
+    inset 0 0 0 0.5px var(--separator),
+    0 0 0 3px color-mix(in srgb, var(--blue) 40%, transparent);
+  outline: none;
+}
+.note-input::placeholder {
+  color: var(--label-3);
+}
+
+/* Scrollbar: thin overlay style */
+.scroll-area::-webkit-scrollbar {
+  width: 8px;
+}
+.scroll-area::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scroll-area::-webkit-scrollbar-thumb {
+  background-color: transparent;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+.scroll-area:hover::-webkit-scrollbar-thumb {
+  background-color: var(--fill-press);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

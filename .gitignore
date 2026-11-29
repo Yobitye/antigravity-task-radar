@@ -1,0 +1,9 @@
+node_modules/
+dist/
+target/
+desktop/src-tauri/gen/
+.DS_Store
+*.log
+.taste-skill/
+.env
+.env.*

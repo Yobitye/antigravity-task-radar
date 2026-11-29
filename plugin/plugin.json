@@ -1,0 +1,8 @@
+{
+  "name": "antigravity-task-radar",
+  "displayName": "Antigravity Task Radar",
+  "version": "0.1.0",
+  "description": "Compliant, content-free task status monitor bridge for the standalone Antigravity Task Radar desktop app.",
+  "logo": "assets/logo.svg",
+  "author": "Antigravity Task Radar"
+}

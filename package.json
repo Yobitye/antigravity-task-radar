@@ -1,0 +1,12 @@
+{
+  "name": "antigravity-task-radar",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Compliant minimalist task monitor for Google Antigravity 2.0 (official companion plugin + standalone Tauri desktop app)",
+  "scripts": {
+    "plugin:install": "node scripts/install-plugin.mjs",
+    "plugin:test": "node --test plugin/test/*.test.mjs",
+    "desktop:dev": "npm --prefix desktop run tauri dev",
+    "desktop:build": "npm --prefix desktop run tauri build"
+  }
+}

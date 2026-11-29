@@ -1,0 +1,23 @@
+[package]
+name = "antigravity-task-radar"
+version = "0.1.0"
+description = "Compliant minimalist task monitor for Google Antigravity 2.0"
+authors = ["Antigravity Task Radar"]
+edition = "2021"
+
+[lib]
+name = "antigravity_task_radar_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon", "macos-private-api"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "sync"] }
+tokio-tungstenite = { version = "0.26", default-features = false, features = ["connect", "handshake"] }
+futures-util = "0.3"
+reqwest = { version = "0.12", default-features = false, features = ["json"] }
+dirs = "6"
